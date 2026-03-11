@@ -1,0 +1,69 @@
+{% import "_includes/forms" as forms %}
+{% import 'commerce-peakwms/_includes/macros' as macros %}
+
+<div id="order-sync" class="hidden flex-fields">
+	{{ adminChangesWarning }}
+
+	<div class="width-50">
+    {{ forms.multiselectField({
+      label:        "Push orders to PeakWMS"|t('commerce-peakwms'),
+      instructions: "Orders with these statuses will be pushed automatically to PeakWMS."|t('commerce-peakwms'),
+      id:           'orderStatusesToPush',
+      name:         'orderStatusesToPush',
+      options:      settings.getOrderStatuses(),
+      values:       settings.orderStatusesToPush,
+      errors:       settings.getErrors('orderStatusesToPush'),
+      class:        'selectize fullwidth',
+      disabled:     not allowAdminChanges,
+      warning: macros.configWarning('orderStatusesToPush', 'commerce-peakwms'),
+      readonly: macros.readOnly('orderStatusesToPush', 'commerce-peakwms'),
+	  }) }}
+  </div>
+  <div class="width-50">
+    {{ forms.multiselectField({
+      label:        "Keep in sync"|t('commerce-peakwms'),
+      instructions: "Orders with these statuses will be kept in sync with PeakWMS."|t('commerce-peakwms'),
+      id:           'orderStatusesToUpdate',
+      name:         'orderStatusesToUpdate',
+      options:      settings.getOrderStatuses(),
+      values:       settings.orderStatusesToUpdate,
+      errors:       settings.getErrors('orderStatusesToUpdate'),
+      class:        'selectize fullwidth',
+      disabled:     not allowAdminChanges,
+      warning: macros.configWarning('orderStatusesToUpdate', 'commerce-peakwms'),
+      readonly: macros.readOnly('orderStatusesToUpdate', 'commerce-peakwms'),
+    }) }}
+  </div>
+
+  <div class="width-50">
+    {{ forms.multiselectField({
+      label:        "Cancelled status"|t('commerce-peakwms'),
+      instructions: "Orders that change to this status will be cancelled in PeakWMS."|t('commerce-peakwms'),
+      id:           'cancelledStatus',
+      name:         'cancelledStatus',
+      options:      settings.getOrderStatuses(),
+      values:       settings.cancelledStatus,
+      errors:       settings.getErrors('cancelledStatus'),
+      class:        'selectize fullwidth',
+      disabled:     not allowAdminChanges,
+      warning: macros.configWarning('cancelledStatus', 'commerce-peakwms'),
+      readonly: macros.readOnly('cancelledStatus', 'commerce-peakwms'),
+	  }) }}
+  </div>
+
+   <div class="width-50">
+    {{ forms.multiselectField({
+      label:        "Packed status"|t('commerce-peakwms'),
+      instructions: "Orders that change to this status will be cancelled in PeakWMS."|t('commerce-peakwms'),
+      id:           'packedStatus',
+      name:         'packedStatus',
+      options:      settings.getOrderStatuses(),
+      values:       settings.packedStatus,
+      errors:       settings.getErrors('packedStatus'),
+      class:        'selectize fullwidth',
+      disabled:     not allowAdminChanges,
+      warning: macros.configWarning('packedStatus', 'commerce-peakwms'),
+      readonly: macros.readOnly('packedStatus', 'commerce-peakwms'),
+	  }) }}
+  </div>
+</div>

@@ -1,0 +1,15 @@
+{% import '_includes/forms' as forms %}
+{% import 'commerce-peakwms/_includes/macros' as macros %}
+
+<div id="api" >
+  {{ forms.textField({
+      label: 'API Key',
+      instructions: 'Your PeakWMS API key',
+      id: 'apiKey',
+      name: 'apiKey',
+      readonly: true,
+      warning: macros.configWarning('apiKey', 'commerce-peakwms'),
+      value: apiKey,
+      errors: settings.getErrors('apiKey')
+  }) }}
+</div>

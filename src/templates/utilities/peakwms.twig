@@ -1,0 +1,39 @@
+{% import "_includes/forms" as forms %}
+
+{% do view.registerAssetBundle("QD\\peakwms\\assetbundles\\PeakWMS\\PeakWMSAsset") %}
+
+<div id="tab-info" class="flex-fields sync">
+  <h2>{{'PeakWMS synchronization'|t('app')}}</h2>
+
+  <p class="instructions">
+  {{'Synchronization will connect to your PeakWMS account and synchronize all your active commerce products.'|t('app')}}<br>
+  {{'This should only be neccesary once, single products will be synchronized to PeakWMS on save in the future.'|t('app')}}<br>
+  </p>
+
+  <div id="api" >
+    <form method="post">
+      {{ actionInput('commerce-peakwms/api/ping-api') }}
+      {{ csrfInput() }}
+      <button type="submit" class="btn submit">{{'Test connection'|t('app') }}</button>
+    </form>
+  </div>
+
+  <div class="sync__panes">
+    <div class="pane">
+      <form method="post">
+      {{ actionInput('commerce-peakwms/api/sync-products') }}
+      {{ csrfInput() }}
+      
+        <span class="product-icon">
+          {{svg('@QD/peakwms/assetbundles/PeakWMS/dist/img/product.svg')}}
+        </span>
+        <button type="submit" class="pane__action">
+          {{svg('@QD/peakwms/assetbundles/PeakWMS/dist/img/sync.svg')}}
+          <span>{{'Synchronize Products'|t('app') }}</span>
+        </button>
+      
+      </form>
+    </div>
+  </div>
+
+</div>

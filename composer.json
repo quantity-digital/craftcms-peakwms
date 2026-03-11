@@ -1,0 +1,42 @@
+{
+	"name": "quantity-digital/commerce-peakwms",
+	"description": "PeakWMS integration for Craft Commerce 5",
+	"type": "craft-plugin",
+	"version": "5.0.0",
+	"keywords": [
+		"craft",
+		"cms",
+		"craftcms",
+		"craft-plugin",
+		"commerce",
+		"craft-commerce",
+		"craft-commerce-plugin",
+		"peakwms",
+		"peak",
+		"wms",
+		"integration"
+	],
+	"license": "MIT",
+	"authors": [
+		{
+			"name": "Quantity Digital A/S",
+			"homepage": "https://quantity.dk"
+		}
+	],
+	"require": {
+		"craftcms/cms": "^5.0",
+		"craftcms/commerce": "^5.0"
+	},
+	"autoload": {
+		"psr-4": {
+			"QD\\peakwms\\": "src/"
+		}
+	},
+	"extra": {
+		"name": "PeakWMS",
+		"handle": "commerce-peakwms",
+		"class": "QD\\peakwms\\PeakWMS",
+		"hasCpSettings": true,
+		"hasCpSection": false
+	}
+}

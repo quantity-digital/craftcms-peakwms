@@ -1,0 +1,129 @@
+.notification {
+	margin-top: 0.5rem;
+	color: #0077ff;
+	font-size: medium;
+}
+
+.sync p {
+	margin-bottom: 0px !important;
+	margin-top: 0px !important;
+}
+
+.product-icon{
+	margin-right: 24px;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.product-icon svg{
+	width: 26px;
+	height: 26px;
+}
+
+.sync-status__icon {
+	width: 26px;
+	height: 26px;
+
+	border-radius: 50%;
+}
+
+.sync-status__icon--success {
+	background-color: #00d154;
+}
+
+.sync__panes {
+	display: flex;
+	gap: 10px;
+}
+
+.sync__panes > .pane {
+	display: flex;
+	flex: 1;
+	margin-top: 0;
+	margin-bottom: 0;
+
+	align-items: center;
+	justify-content: space-between;
+}
+
+.sync__panes > .pane .pane__status {
+	display: flex;
+	align-items: center;
+}
+
+.sync__panes > .pane .pane__status > .information {
+	display: flex;
+	flex-direction: column;
+	margin-left: 11px;
+}
+
+.sync__panes > .pane .pane__status > .information span {
+	font-size: 13px;
+}
+
+.sync__panes > .pane > form {
+	display: flex;
+}
+
+.sync__panes > .pane .pane__action {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding-left: 20px;
+}
+
+.sync__panes > .pane .pane__action > span {
+	margin-top: 5px;
+	font-size: 11px;
+	line-height: 11px;
+}
+
+.sync__panes > .pane .pane__action::before {
+	content: '';
+	position: absolute;
+	top: -10px;
+	left: 0;
+	width: 1px;
+	height: calc(100% + 20px);
+	background-color: #e5e5e5;
+}
+
+.sync__panes > .pane > .pane__status > .icon {
+	width: 26px;
+	height: 26px;
+	border-radius: 50%;
+
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.sync__panes > .pane > .pane__status > .icon > svg {
+	width: 12px;
+	height: 12px;
+
+	fill: #fff;
+}
+
+.sync__panes > .pane > .pane__status > .icon > .spinner {
+	scale: 0.6;
+}
+
+.sync__panes > .pane > .pane__status > .icon > svg #check {
+	fill: #fff !important;
+}
+
+.sync__panes > .pane > .pane__status > .icon--complete {
+	background-color: #00d154;
+}
+
+.sync__panes > .pane > .pane__status > .icon--processing {
+	background-color: #cdd9e4;
+}
+
+.sync__panes > .pane > .pane__status > .icon--failed {
+	background-color: #cf1124;
+}
