@@ -2,7 +2,6 @@
 	"name": "quantity-digital/commerce-peakwms",
 	"description": "PeakWMS integration for Craft Commerce 5",
 	"type": "craft-plugin",
-	"version": "5.0.0",
 	"keywords": [
 		"craft",
 		"cms",

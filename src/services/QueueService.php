@@ -3,9 +3,10 @@
 namespace QD\peakwms\services;
 
 use Craft;
+use QD\peakwms\queue\jobs\AdjustStockInStore;
 use QD\peakwms\queue\jobs\DeleteProduct;
-use QD\peakwms\queue\order\CancelSalesOrder;
 use QD\peakwms\queue\jobs\SynchronizeSalesOrder;
+use QD\peakwms\queue\order\CancelSalesOrder;
 
 class QueueService
 {
@@ -33,6 +34,15 @@ class QueueService
       [
         'productId' => $productId,
         'variantId' => $variantId
+      ]
+    ));
+  }
+
+  public static function adjustStockInStore(int $orderId): void
+  {
+    Craft::$app->getQueue()->push(new AdjustStockInStore(
+      [
+        'orderId' => $orderId,
       ]
     ));
   }

@@ -71,6 +71,7 @@ class OrderService
             // Push
             $pushStatuses = $settings->orderStatusesToPush ?? [];
             $cancelledStatuses = $settings->cancelledStatus ?? [];
+            $posStatuses = $settings->posStatus ?? [];
 
             switch (true) {
                 // PUSH
@@ -81,6 +82,12 @@ class OrderService
                 // Cancelled
                 case in_array($statusHandle, $cancelledStatuses):
                     QueueService::cancelSalesOrder($order->id);
+                    break;
+
+                // POS
+                // Adjust POS stock in PeakWMS with the adjustStockInStore endpoint
+                case in_array($statusHandle, $posStatuses):
+                    QueueService::adjustStockInStore($order->id);
                     break;
 
                 default:
