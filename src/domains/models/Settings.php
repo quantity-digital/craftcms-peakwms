@@ -11,6 +11,7 @@ class Settings extends Model
     public array $orderStatusesToUpdate  = [];
     public array $cancelledStatus  = [];
     public array $packedStatus  = [];
+    public array $posStatus  = [];
 
     /**
      * @return array

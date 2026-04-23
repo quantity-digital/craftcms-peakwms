@@ -283,4 +283,27 @@ class PeakAPI
             return self::handleApiErrorResponse($response);
         }
     }
+
+    public static function adjustStockInStore(string $sku, int $adjustedQuantity)
+    {
+        $payload = [
+          'adjustedQuantity'   => $adjustedQuantity,
+          'warehouseHostId'    => 1001,
+          'adjustmentReasonId' => 10147,
+        ];
+        $apiClient = new ApiClient();
+        $apiClient->options['json'] = $payload;
+
+        try {
+            //Put
+            $response = $apiClient->client->post(
+              $apiClient->getBaseUri() . '/stock/' . $sku . '/adjustStockInStore', 
+              $apiClient->options
+            );
+            return json_decode($response->getBody()->getContents());
+        } catch (ClientException $e) {
+            $response = $e->getResponse();
+            return self::handleApiErrorResponse($response);
+        }
+    }
 }
