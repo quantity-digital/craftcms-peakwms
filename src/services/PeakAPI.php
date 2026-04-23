@@ -288,8 +288,8 @@ class PeakAPI
     {
         $payload = [
           'adjustedQuantity'   => $adjustedQuantity,
-          'warehouseHostId'    => 1,
-          'adjustmentReasonId' => 8469,
+          'warehouseHostId'    => 1001,
+          'adjustmentReasonId' => 10147,
         ];
         $apiClient = new ApiClient();
         $apiClient->options['json'] = $payload;
